@@ -1,0 +1,456 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Date_input" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="Date_input_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Triggers</x:String>
+      <x:String>UiPath.Platform.Triggers</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Triggers</x:String>
+      <x:String>UiPath.Platform.Triggers.Scope</x:String>
+      <x:String>System.ComponentModel</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftVision.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Date_input" sap:VirtualizedContainerService.HintSize="2048,2762" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="588,219" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+      <ui:CommentOut.Body>
+        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,108" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Firefox: Custom Analytics" sap:VirtualizedContainerService.HintSize="382,48" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="Simulate" ScopeGuid="89f89d6b-c48b-4782-bff8-146556d17f98" Version="V2">
+            <uix:NApplicationCard.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="468,1779" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="x:String" Name="test_1" />
+                    <Variable x:TypeArguments="x:String" Name="test_1output" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Assign sap:VirtualizedContainerService.HintSize="434,115" sap2010:WorkflowViewState.IdRef="Assign_1">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[test_1]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String" xml:space="preserve">2026-11-18
+</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'SPAN'" sap:VirtualizedContainerService.HintSize="434,139" sap2010:WorkflowViewState.IdRef="Click_2" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="True">
+                    <ui:Click.CursorPosition>
+                      <ui:CursorPosition Position="Center">
+                        <ui:CursorPosition.OffsetX>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetX>
+                        <ui:CursorPosition.OffsetY>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetY>
+                      </ui:CursorPosition>
+                    </ui:Click.CursorPosition>
+                    <ui:Click.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="022002ee-7c3b-4222-aece-cd21212f587e" InformativeScreenshot="cb6d4287289a4394e02725b60cb82d35" Selector="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;button&amp;gt;div&amp;gt;span' idx='2' tag='SPAN' /&gt;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ui:Click.Target>
+                  </ui:Click>
+                  <Delay Duration="00:00:07" sap:VirtualizedContainerService.HintSize="434,122" sap2010:WorkflowViewState.IdRef="Delay_1" />
+                  <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'SPAN'" sap:VirtualizedContainerService.HintSize="434,139" sap2010:WorkflowViewState.IdRef="Click_1" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="True">
+                    <ui:Click.CursorPosition>
+                      <ui:CursorPosition Position="Center">
+                        <ui:CursorPosition.OffsetX>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetX>
+                        <ui:CursorPosition.OffsetY>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetY>
+                      </ui:CursorPosition>
+                    </ui:Click.CursorPosition>
+                    <ui:Click.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3e707bf9-7634-4e3c-b8a4-6f283a17afa8" InformativeScreenshot="154608fde38878384656a071c3ce0e52" Selector="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;button&amp;gt;span&amp;gt;span&amp;gt;span' tag='SPAN' /&gt;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ui:Click.Target>
+                  </ui:Click>
+                  <Delay Duration="00:00:05" sap:VirtualizedContainerService.HintSize="434,122" sap2010:WorkflowViewState.IdRef="Delay_2" />
+                  <ui:InjectJsScript DisplayName="Inject Js Script 'DIV'" sap:VirtualizedContainerService.HintSize="434,187" sap2010:WorkflowViewState.IdRef="InjectJsScript_1" InputParameter="[test_1]" ScriptCode="function(element, input){ try { var d = String(input || '').replace(/[^0-9]/g, ''); if (d.length !== 8) return 'ERROR: bad date: ' + input; var dt = d.substr(0,4) + '/' + d.substr(4,2) + '/' + d.substr(6,2); var doc = (element &amp;&amp; element.ownerDocument) || document; var ins = Array.prototype.slice.call(doc.querySelectorAll('input')).filter(function(i){ return i.placeholder === 'YYYY/MM/DD' &amp;&amp; i.offsetParent !== null; }); if (ins.length &lt; 2) return 'ERROR: found ' + ins.length + ' date inputs - open the date picker first'; var setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; function setVal(el, v){ el.focus(); setter.call(el, v); el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true})); el.dispatchEvent(new FocusEvent('focusout', {bubbles:true})); } setVal(ins[0], dt); setVal(ins[ins.length-1], dt); return 'OK: ' + dt; } catch(err) { return 'ERROR: ' + err; } }">
+                    <ui:InjectJsScript.ScriptOutput>
+                      <OutArgument x:TypeArguments="x:String">[test_1output]</OutArgument>
+                    </ui:InjectJsScript.ScriptOutput>
+                    <ui:InjectJsScript.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="54338d8a-ebce-4972-a7dc-ad0c692427f5" InformativeScreenshot="ff35f403760eae240a44204ad3cc248d" Selector="&lt;webctrl class='caw-control-grid' idx='2' tag='DIV' /&gt;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ui:InjectJsScript.Target>
+                  </ui:InjectJsScript>
+                  <Delay Duration="00:00:05" sap:VirtualizedContainerService.HintSize="434,122" sap2010:WorkflowViewState.IdRef="Delay_3" />
+                  <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'SPAN'" sap:VirtualizedContainerService.HintSize="434,139" sap2010:WorkflowViewState.IdRef="Click_3" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="True">
+                    <ui:Click.CursorPosition>
+                      <ui:CursorPosition Position="Center">
+                        <ui:CursorPosition.OffsetX>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetX>
+                        <ui:CursorPosition.OffsetY>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetY>
+                      </ui:CursorPosition>
+                    </ui:Click.CursorPosition>
+                    <ui:Click.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="f4d23e30-085b-410b-9aad-0729bc4b5b62" InformativeScreenshot="1fecf31dffc508b41637e78c9914b29b" Selector="&lt;webctrl aaname='Apply' css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;button&amp;gt;span' tag='SPAN' /&gt;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ui:Click.Target>
+                  </ui:Click>
+                  <Delay Duration="00:00:01" sap:VirtualizedContainerService.HintSize="434,122" sap2010:WorkflowViewState.IdRef="Delay_4" />
+                  <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'SPAN'" sap:VirtualizedContainerService.HintSize="434,139" sap2010:WorkflowViewState.IdRef="Click_4" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="True">
+                    <ui:Click.CursorPosition>
+                      <ui:CursorPosition Position="Center">
+                        <ui:CursorPosition.OffsetX>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetX>
+                        <ui:CursorPosition.OffsetY>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetY>
+                      </ui:CursorPosition>
+                    </ui:Click.CursorPosition>
+                    <ui:Click.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="64f68f39-7689-458f-a7fc-8e52b69f3f55" InformativeScreenshot="7a44eb312d9e1cd4a6b4d4a4bb018bb5" Selector="&lt;webctrl aaname='Apply' tag='BUTTON' type='submit' /&gt;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ui:Click.Target>
+                  </ui:Click>
+                  <Delay Duration="00:00:05" sap:VirtualizedContainerService.HintSize="434,122" sap2010:WorkflowViewState.IdRef="Delay_5" />
+                  <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'SPAN'" sap:VirtualizedContainerService.HintSize="434,139" sap2010:WorkflowViewState.IdRef="Click_5" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="True">
+                    <ui:Click.CursorPosition>
+                      <ui:CursorPosition Position="Center">
+                        <ui:CursorPosition.OffsetX>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetX>
+                        <ui:CursorPosition.OffsetY>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetY>
+                      </ui:CursorPosition>
+                    </ui:Click.CursorPosition>
+                    <ui:Click.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="9b49f023-eab1-4e02-8549-d455168276f5" InformativeScreenshot="89c5ce6a3532d8f371c5eda7ab4cb875" Selector="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;button&amp;gt;span' idx='4' tag='SPAN' /&gt;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ui:Click.Target>
+                  </ui:Click>
+                  <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="434,110" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[test_1output]" />
+                </Sequence>
+              </ActivityAction>
+            </uix:NApplicationCard.Body>
+            <uix:NApplicationCard.TargetApp>
+              <uix:TargetApp Area="-8, -8, 2130, 1002" BrowserType="Firefox" IconBase64="AAABAAEAEBAAAAAAAABoBQAAFgAAACgAAAAQAAAAIAAAAAEACAAAAAAAAAEAAAAAAAAAAAAAAAEAAAAAAAACCRAAAAAAAFhYWAADDxgACCdAAPn5+QALNlgAEl2YABZ1wABlZWUADEFrAA1BawAPUIMAMi4rADg4OAD39/cAGhoaAAsLCwAJBwYA9fX1AAgpRADX19cA8/PzAAciNwAlJSUAAAACAH19fQATYZ8AxsbGAAcHBwBQUFAAE2OiAPHx8QAjIyMACzpgAP7+/gAEFSMAAwMDAFtbWwCVlZUAhoaGABFWjgABAQEAsbGxAHV1dQAODg4Avr6+AK+vrwABBQcAABwyADk5OQCRkZEA6enpANra2gADEBoACChCAFVVVQCPj48ACCpFAHFxcQDJyckAJSQjABJgnQBTU1MA1tbWABcXFwDHx8cAGIDQALi4uAAORnMAqampAPLy8gALOV4AbW1tABNgngAGBgYABBQhABh+zgD///8AQEBAANLS0gAMPWQAAAMHAFxcXAClpaUAGYLUACAgIAARV48AaWlpAAICAgAbjecAsrKyADw8PAAEFiUA3d3dAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBMAAAMAEBAQEBAQEBAQE3H1VaWkMbBAEBAQEBATY+TQdROhRIKQgMBiQBAUxXIlIBAQEBAQEZC0oKAQFdAwESCSgsVgE/PTFFFwEBAQFLL05OTjQ5Tl4NAQEBAQEBMk5OUFg8Tk5OOAEBAQEBAR5OTjsBIRNOPFkBAQEBAQEYBU5UAQFATi8BAQEBAQEBARpOThwzNE4rAQEBAQEBAQEBXCdQFk5OKwEBAQEBAQFZTwIQAREVTlsBAQEBAQEBHTVOREEOR05GAQEBAQEBAQFJTk4PI05OUwEBAQEBAQEBASYuIBZCCQEBAQEBAQEBAQEBKi0tJQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" InformativeScreenshot="a8d5373d38535d61e963b4e05e6ef9db.png" Selector="&lt;html app='firefox.exe' title='Custom Analytics' /&gt;" Title="Custom Analytics" Url="https://sellercentral.amazon.com/custom-analytics/dashboard/detail-page-sales-traffic-template" />
+            </uix:NApplicationCard.TargetApp>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </uix:NApplicationCard>
+        </Sequence>
+      </ui:CommentOut.Body>
+    </ui:CommentOut>
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Firefox: Custom Analytics" sap:VirtualizedContainerService.HintSize="588,2520" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" InteractionMode="Simulate" ScopeGuid="6e30fb93-efaf-441c-8d93-a88a4bfe1700" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="554,2240" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="test_2" />
+              <Variable x:TypeArguments="x:String" Name="Out_1" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Assign sap:VirtualizedContainerService.HintSize="520,114" sap2010:WorkflowViewState.IdRef="Assign_2">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[test_2]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">2026-12-04</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="520,349" sap2010:WorkflowViewState.IdRef="CommentOut_6">
+              <ui:CommentOut.Body>
+                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,238" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:InjectJsScript ScriptOutput="{x:Null}" DisplayName="Inject Js Script 'BUTTON'" sap:VirtualizedContainerService.HintSize="382,178" sap2010:WorkflowViewState.IdRef="InjectJsScript_4" InputParameter="[test_2]" ScriptCode="function(element, input){ try { var W = 3000; var d = String(input || '').replace(/[^0-9]/g, ''); if (d.length !== 8) return 'ERROR: bad date: ' + input; var dt = d.substr(0,4) + '/' + d.substr(4,2) + '/' + d.substr(6,2); var doc = (element &amp;&amp; element.ownerDocument) || document; var win = doc.defaultView || window; function vis(el){ return el &amp;&amp; el.offsetParent !== null; } function all(sel, root){ return Array.prototype.slice.call((root || doc).querySelectorAll(sel)).filter(vis); } function mark(s){ doc.body.setAttribute('data-uip-date', s); } function later(fn){ win.setTimeout(fn, W); } var setter = Object.getOwnPropertyDescriptor(win.HTMLInputElement.prototype, 'value').set; function setVal(el, v){ el.focus(); setter.call(el, v); el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true})); el.dispatchEvent(new FocusEvent('focusout', {bubbles:true})); } function dateInputs(){ var ins = all('input').filter(function(i){ return i.placeholder === 'YYYY/MM/DD'; }); return ins.length &gt;= 2 ? ins : null; } function applyBtns(root){ return all('button', root).filter(function(b){ return b.textContent.trim() === 'Apply'; }); } function waitFor(fn, cb, failMsg){ var n = 0; var t = win.setInterval(function(){ n++; var r = fn(); if (r) { win.clearInterval(t); cb(r); } else if (n &gt; 25) { win.clearInterval(t); mark('ERROR: ' + failMsg); } }, 200); } var scope = (element &amp;&amp; element.closest &amp;&amp; element.closest('[data-testid=metric-data-tile]')) || doc; var tp = scope.querySelector('[data-testid=btn-tp-menu]') || doc.querySelector('[data-testid=btn-tp-menu]'); if (!tp) return 'ERROR: Time Period button not found'; mark('STEP 1: opening Time Period'); tp.click(); later(function(){ waitFor(function(){ return all('[data-testid=custom-date-range-picker] button[aria-haspopup=dialog]')[0]; }, function(trig){ mark('STEP 2: opening calendar'); if (!dateInputs()) trig.click(); later(function(){ waitFor(dateInputs, function(ins){ mark('STEP 3: start date'); setVal(ins[0], dt); later(function(){ mark('STEP 4: end date'); var ins2 = dateInputs() || ins; setVal(ins2[ins2.length-1], dt); later(function(){ mark('STEP 5: calendar Apply'); var dlg = all('[role=dialog]'); var a = []; for (var k = 0; k &lt; dlg.length &amp;&amp; !a.length; k++) a = applyBtns(dlg[k]); if (!a.length) a = applyBtns(); if (!a.length) { mark('ERROR: Apply button not found'); return; } a[0].click(); later(function(){ var b = applyBtns(); if (b.length) b[0].click(); mark('OK: ' + dt); }); }); }); }, 'date inputs not found'); }); }, 'custom date range picker not found'); }); return 'STARTED: ' + dt; } catch(err) { return 'ERROR: ' + err; } }">
+                    <ui:InjectJsScript.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d9710e33-af88-4a51-9d66-8570811b4ab6" InformativeScreenshot="e2e5b87dcde1283ba9c6bf28476b1181" Selector="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;button&amp;gt;div&amp;gt;span' idx='2' tag='SPAN' /&gt;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ui:InjectJsScript.Target>
+                  </ui:InjectJsScript>
+                </Sequence>
+              </ui:CommentOut.Body>
+            </ui:CommentOut>
+            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="520,349" sap2010:WorkflowViewState.IdRef="CommentOut_8">
+              <ui:CommentOut.Body>
+                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,238" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:InjectJsScript ScriptOutput="{x:Null}" DisplayName="Inject Js Script 'BUTTON'" sap:VirtualizedContainerService.HintSize="382,178" sap2010:WorkflowViewState.IdRef="InjectJsScript_5" InputParameter="[test_2]" ScriptCode="function(element, input){ try { var W_OPEN_TP = 3000, W_OPEN_CAL = 3000, W_START = 3000, W_END = 2000, W_APPLY1 = 2000, W_CANCEL = 1500, W_APPLY2 = 3000; var n = 2; var d = String(input || '').replace(/[^0-9]/g, ''); if (d.length !== 8) return 'ERROR: bad date: ' + input; var dt = d.substr(0,4) + '/' + d.substr(4,2) + '/' + d.substr(6,2); var doc = (element &amp;&amp; element.ownerDocument) || document; var win = doc.defaultView || window; function vis(el){ return el &amp;&amp; el.offsetParent !== null; } function all(sel, root){ return Array.prototype.slice.call((root || doc).querySelectorAll(sel)).filter(vis); } function mark(s){ doc.body.setAttribute('data-uip-date', s); } function later(ms, fn){ win.setTimeout(fn, ms); } var setter = Object.getOwnPropertyDescriptor(win.HTMLInputElement.prototype, 'value').set; function setVal(el, v){ el.focus(); setter.call(el, v); el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true})); el.dispatchEvent(new FocusEvent('focusout', {bubbles:true})); } function dateInputs(){ var ins = all('input').filter(function(i){ return i.placeholder === 'YYYY/MM/DD'; }); return ins.length &gt;= 2 ? ins : null; } function btns(label, root){ return all('button', root).filter(function(b){ return b.textContent.trim() === label; }); } function dataError(){ var boxes = all('span[class*=validation-error]').concat(all('[data-analytics-alert=error]'), all('[class*=awsui_type-error]'), all('[role=alert]')); for (var i = 0; i &lt; boxes.length; i++) { var tx = (boxes[i].innerText || boxes[i].textContent || '').trim(); if (/not available/i.test(tx)) { var m = tx.match(/Data is not available[^\n]*/i); return m ? m[0].trim() : tx.substr(0, 120); } } return null; } function inDialogFirst(label){ var dlg = all('[role=dialog]'); var a = []; for (var k = 0; k &lt; dlg.length &amp;&amp; !a.length; k++) a = btns(label, dlg[k]); if (!a.length) a = btns(label); return a; } function skip(msg){ mark('SKIPPING: ' + msg); var c = inDialogFirst('Cancel'); if (c.length) c[0].click(); later(W_CANCEL, function(){ var c2 = btns('Cancel'); if (c2.length) c2[0].click(); mark('SKIP: ' + msg); }); } function waitFor(fn, cb, failMsg){ var c = 0; var t = win.setInterval(function(){ c++; var r = fn(); if (r) { win.clearInterval(t); cb(r); } else if (c &gt; 25) { win.clearInterval(t); mark('ERROR: ' + failMsg); } }, 200); } function scroller(el){ while (el &amp;&amp; el !== doc.body &amp;&amp; el !== doc.documentElement) { var s = win.getComputedStyle(el); if (/(auto|scroll)/.test(s.overflowY) &amp;&amp; el.scrollHeight &gt; el.clientHeight) return el; el = el.parentElement; } return doc.scrollingElement || doc.documentElement; } function tpBtns(){ return Array.prototype.slice.call(doc.querySelectorAll('[data-testid=btn-tp-menu]')); } var tries = 0; function findTile(){ var bs = tpBtns(); if (bs.length &gt;= n) { go(bs[n-1]); return; } if (tries++ &gt; 15) { mark('ERROR: only ' + bs.length + ' Time Period buttons found after scrolling, wanted #' + n); return; } mark('STEP 0: scrolling (' + tries + ') - found ' + bs.length + ' Time Period buttons'); var base = bs.length ? bs[bs.length-1] : (doc.querySelector('[data-testid=metric-data-tile]') || doc.body); base.scrollIntoView({block:'start'}); var sc = scroller(base); sc.scrollTop = sc.scrollTop + Math.max(sc.clientHeight, 400); win.scrollBy(0, win.innerHeight); win.setTimeout(findTile, 1000); } function go(tp){ tp.scrollIntoView({block:'center'}); later(W_OPEN_TP, function(){ mark('STEP 1: opening Time Period #' + n); tp.click(); later(W_OPEN_CAL, function(){ waitFor(function(){ return all('[data-testid=custom-date-range-picker] button[aria-haspopup=dialog]')[0]; }, function(trig){ mark('STEP 2: opening calendar'); if (!dateInputs()) trig.click(); later(W_START, function(){ waitFor(dateInputs, function(ins){ mark('STEP 3: start date'); setVal(ins[0], dt); later(W_END, function(){ mark('STEP 4: end date'); var ins2 = dateInputs() || ins; setVal(ins2[ins2.length-1], dt); later(W_APPLY1, function(){ mark('STEP 5: checking data + calendar Apply'); var err = dataError(); if (err) { skip(err); return; } var a = inDialogFirst('Apply'); if (!a.length) { mark('ERROR: Apply button not found'); return; } a[0].click(); later(W_APPLY2, function(){ var err2 = dataError(); if (err2) { skip(err2); return; } var b = btns('Apply'); if (b.length) b[0].click(); mark('OK: ' + dt + ' on period #' + n); }); }); }); }, 'date inputs not found'); }); }, 'custom date range picker not found'); }); }); } mark('RUNNING'); findTile(); return 'STARTED: ' + dt + ' on period #' + n; } catch(err) { return 'ERROR: ' + err; } }">
+                    <ui:InjectJsScript.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d9710e33-af88-4a51-9d66-8570811b4ab6" InformativeScreenshot="60b8bbba48aec5e5c2724a9236a1b15e" Selector="&lt;webctrl name='dashboard-title' tag='TEXTAREA' /&gt;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ui:InjectJsScript.Target>
+                  </ui:InjectJsScript>
+                </Sequence>
+              </ui:CommentOut.Body>
+            </ui:CommentOut>
+            <ui:InjectJsScript ScriptOutput="{x:Null}" DisplayName="Inject Js Script 'BUTTON'" sap:VirtualizedContainerService.HintSize="520,187" sap2010:WorkflowViewState.IdRef="InjectJsScript_7" InputParameter="[test_2]" ScriptCode="function(element, input){ try { var W_OPEN_TP = 6000, W_OPEN_CAL = 3000, W_START = 3000, W_END = 3000, W_APPLY1 = 3000, W_CANCEL = 3000, W_APPLY2 = 3000; var n = 2; var d = String(input || '').replace(/[^0-9]/g, ''); if (d.length !== 8) return 'ERROR: bad date: ' + input; var dt = d.substr(0,4) + '/' + d.substr(4,2) + '/' + d.substr(6,2); var doc = (element &amp;&amp; element.ownerDocument) || document; var win = doc.defaultView || window; function vis(el){ return el &amp;&amp; el.offsetParent !== null; } function all(sel, root){ return Array.prototype.slice.call((root || doc).querySelectorAll(sel)).filter(vis); } function mark(s){ doc.body.setAttribute('data-uip-date', s); } function setAvail(v){ doc.body.setAttribute('data-uip-available', v); } function later(ms, fn){ win.setTimeout(fn, ms); } var setter = Object.getOwnPropertyDescriptor(win.HTMLInputElement.prototype, 'value').set; function setVal(el, v){ el.focus(); setter.call(el, v); el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true})); el.dispatchEvent(new FocusEvent('focusout', {bubbles:true})); } function dateInputs(){ var ins = all('input').filter(function(i){ return i.placeholder === 'YYYY/MM/DD'; }); return ins.length &gt;= 2 ? ins : null; } function btns(label, root){ return all('button', root).filter(function(b){ return b.textContent.trim() === label; }); } function dataError(){ var boxes = all('span[class*=validation-error]').concat(all('[data-analytics-alert=error]'), all('[class*=awsui_type-error]'), all('[role=alert]')); for (var i = 0; i &lt; boxes.length; i++) { var tx = (boxes[i].innerText || boxes[i].textContent || '').trim(); if (/not available/i.test(tx)) { var m = tx.match(/Data is not available[^\n]*/i); return m ? m[0].trim() : tx.substr(0, 120); } } return null; } function inDialogFirst(label){ var dlg = all('[role=dialog]'); var a = []; for (var k = 0; k &lt; dlg.length &amp;&amp; !a.length; k++) a = btns(label, dlg[k]); if (!a.length) a = btns(label); return a; } function skip(msg){ mark('SKIPPING: ' + msg); var c = inDialogFirst('Cancel'); if (c.length) c[0].click(); later(W_CANCEL, function(){ var c2 = btns('Cancel'); if (c2.length) c2[0].click(); mark('SKIP: ' + msg); setAvail('False'); }); } function waitFor(fn, cb, failMsg){ var c = 0; var t = win.setInterval(function(){ c++; var r = fn(); if (r) { win.clearInterval(t); cb(r); } else if (c &gt; 25) { win.clearInterval(t); mark('ERROR: ' + failMsg); } }, 200); } function scroller(el){ while (el &amp;&amp; el !== doc.body &amp;&amp; el !== doc.documentElement) { var s = win.getComputedStyle(el); if (/(auto|scroll)/.test(s.overflowY) &amp;&amp; el.scrollHeight &gt; el.clientHeight) return el; el = el.parentElement; } return doc.scrollingElement || doc.documentElement; } function tpBtns(){ return Array.prototype.slice.call(doc.querySelectorAll('[data-testid=btn-tp-menu]')); } var tries = 0; function findTile(){ var bs = tpBtns(); if (bs.length &gt;= n) { go(bs[n-1]); return; } if (tries++ &gt; 15) { mark('ERROR: only ' + bs.length + ' Time Period buttons found after scrolling, wanted #' + n); return; } mark('STEP 0: scrolling (' + tries + ') - found ' + bs.length + ' Time Period buttons'); var base = bs.length ? bs[bs.length-1] : (doc.querySelector('[data-testid=metric-data-tile]') || doc.body); base.scrollIntoView({block:'start'}); var sc = scroller(base); sc.scrollTop = sc.scrollTop + Math.max(sc.clientHeight, 400); win.scrollBy(0, win.innerHeight); win.setTimeout(findTile, 1000); } function go(tp){ tp.scrollIntoView({block:'center'}); later(W_OPEN_TP, function(){ mark('STEP 1: opening Time Period #' + n); var tp2 = tpBtns()[n-1] || tp; tp2.scrollIntoView({block:'center'}); tp2.click(); later(W_OPEN_CAL, function(){ waitFor(function(){ return all('[data-testid=custom-date-range-picker] button[aria-haspopup=dialog]')[0]; }, function(trig){ mark('STEP 2: opening calendar'); if (!dateInputs()) trig.click(); later(W_START, function(){ waitFor(dateInputs, function(ins){ mark('STEP 3: start date'); setVal(ins[0], dt); later(W_END, function(){ mark('STEP 4: end date'); var ins2 = dateInputs() || ins; setVal(ins2[ins2.length-1], dt); later(W_APPLY1, function(){ mark('STEP 5: calendar Apply'); var a = inDialogFirst('Apply'); if (!a.length) { mark('ERROR: Apply button not found'); return; } a[0].click(); later(W_APPLY2, function(){ var err2 = dataError(); if (err2) { skip(err2); return; } var b = btns('Apply'); if (b.length) b[0].click(); mark('OK: ' + dt + ' on period #' + n); setAvail('True'); }); }); }); }, 'date inputs not found'); }); }, 'custom date range picker not found'); }); }); } setAvail(''); mark('RUNNING'); findTile(); return 'STARTED: ' + dt + ' on period #' + n; } catch(err) { return 'ERROR: ' + err; } }">
+              <ui:InjectJsScript.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d9710e33-af88-4a51-9d66-8570811b4ab6" InformativeScreenshot="60b8bbba48aec5e5c2724a9236a1b15e" Selector="&lt;webctrl name='dashboard-title' tag='TEXTAREA' /&gt;">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </ui:InjectJsScript.Target>
+            </ui:InjectJsScript>
+            <Delay Duration="00:00:30" sap:VirtualizedContainerService.HintSize="520,122" sap2010:WorkflowViewState.IdRef="Delay_6" />
+            <ui:InjectJsScript InputParameter="{x:Null}" DisplayName="Inject Js Script 'BUTTON'" sap:VirtualizedContainerService.HintSize="520,187" sap2010:WorkflowViewState.IdRef="InjectJsScript_8" ScriptCode="function(e){ return document.body.getAttribute('data-uip-available') || ''; }">
+              <ui:InjectJsScript.ScriptOutput>
+                <OutArgument x:TypeArguments="x:String">[Out_1]</OutArgument>
+              </ui:InjectJsScript.ScriptOutput>
+              <ui:InjectJsScript.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d9710e33-af88-4a51-9d66-8570811b4ab6" InformativeScreenshot="60b8bbba48aec5e5c2724a9236a1b15e" Selector="&lt;webctrl idx='2' name='tile-title-input' tag='TEXTAREA' /&gt;" TimeoutMS="2000">
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </ui:InjectJsScript.Target>
+            </ui:InjectJsScript>
+            <If Condition="[Out_1=&quot;True&quot;]" sap:VirtualizedContainerService.HintSize="520,870" sap2010:WorkflowViewState.IdRef="If_1">
+              <If.Then>
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,539" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:InjectJsScript InputParameter="{x:Null}" ScriptOutput="{x:Null}" DisplayName="Inject Js Script 'TEXTAREA'" sap:VirtualizedContainerService.HintSize="452,187" sap2010:WorkflowViewState.IdRef="InjectJsScript_9" ScriptCode="function(element, input){ var doc = (element &amp;&amp; element.ownerDocument) || document; var b = Array.prototype.slice.call(doc.querySelectorAll('button')).filter(function(x){ return x.offsetParent !== null &amp;&amp; (x.innerText || x.textContent || '').trim() === 'Export'; })[0]; if (!b) return 'NOT_FOUND'; b.scrollIntoView({block:'center'}); b.click(); return 'CLICKED'; }">
+                    <ui:InjectJsScript.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="21ec2639-e2e4-4b74-9684-79d4ce3f9c7e" InformativeScreenshot="8e73bad4cc656512508eb7c66dff89ba" Selector="&lt;webctrl idx='2' name='tile-title-input' tag='TEXTAREA' /&gt;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ui:InjectJsScript.Target>
+                  </ui:InjectJsScript>
+                  <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="452,292" sap2010:WorkflowViewState.IdRef="CommentOut_9">
+                    <ui:CommentOut.Body>
+                      <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,190" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'SPAN'" sap:VirtualizedContainerService.HintSize="382,130" sap2010:WorkflowViewState.IdRef="Click_7" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="True">
+                          <ui:Click.CursorPosition>
+                            <ui:CursorPosition Position="Center">
+                              <ui:CursorPosition.OffsetX>
+                                <InArgument x:TypeArguments="x:Int32" />
+                              </ui:CursorPosition.OffsetX>
+                              <ui:CursorPosition.OffsetY>
+                                <InArgument x:TypeArguments="x:Int32" />
+                              </ui:CursorPosition.OffsetY>
+                            </ui:CursorPosition>
+                          </ui:Click.CursorPosition>
+                          <ui:Click.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="de13b826-6ae4-4217-871b-8950d20cc63a" InformativeScreenshot="6da4d8122ed11b429745e53168509789" Selector="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;button&amp;gt;span' idx='4' tag='SPAN' /&gt;" TimeoutMS="2000">
+                              <ui:Target.WaitForReady>
+                                <InArgument x:TypeArguments="ui:WaitForReady" />
+                              </ui:Target.WaitForReady>
+                            </ui:Target>
+                          </ui:Click.Target>
+                        </ui:Click>
+                      </Sequence>
+                    </ui:CommentOut.Body>
+                  </ui:CommentOut>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,168" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="382,108" sap2010:WorkflowViewState.IdRef="MessageBox_4" Text="[&quot;Date Not Available&quot;]" />
+                </Sequence>
+              </If.Else>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-9, -9, 1916, 846" BrowserType="Firefox" IconBase64="AAABAAEAEBAAAAAAAABoBQAAFgAAACgAAAAQAAAAIAAAAAEACAAAAAAAAAEAAAAAAAAAAAAAAAEAAAAAAAACCRAAAAAAAFhYWAADDxgACCdAAPn5+QALNlgAEl2YABZ1wABlZWUADEFrAA1BawAPUIMAMi4rADg4OAD39/cAGhoaAAsLCwAJBwYA9fX1AAgpRADX19cA8/PzAAciNwAlJSUAAAACAH19fQATYZ8AxsbGAAcHBwBQUFAAE2OiAPHx8QAjIyMACzpgAP7+/gAEFSMAAwMDAFtbWwCVlZUAhoaGABFWjgABAQEAsbGxAHV1dQAODg4Avr6+AK+vrwABBQcAABwyADk5OQCRkZEA6enpANra2gADEBoACChCAFVVVQCPj48ACCpFAHFxcQDJyckAJSQjABJgnQBTU1MA1tbWABcXFwDHx8cAGIDQALi4uAAORnMAqampAPLy8gALOV4AbW1tABNgngAGBgYABBQhABh+zgD///8AQEBAANLS0gAMPWQAAAMHAFxcXAClpaUAGYLUACAgIAARV48AaWlpAAICAgAbjecAsrKyADw8PAAEFiUA3d3dAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBMAAAMAEBAQEBAQEBAQE3H1VaWkMbBAEBAQEBATY+TQdROhRIKQgMBiQBAUxXIlIBAQEBAQEZC0oKAQFdAwESCSgsVgE/PTFFFwEBAQFLL05OTjQ5Tl4NAQEBAQEBMk5OUFg8Tk5OOAEBAQEBAR5OTjsBIRNOPFkBAQEBAQEYBU5UAQFATi8BAQEBAQEBARpOThwzNE4rAQEBAQEBAQEBXCdQFk5OKwEBAQEBAQFZTwIQAREVTlsBAQEBAQEBHTVOREEOR05GAQEBAQEBAQFJTk4PI05OUwEBAQEBAQEBASYuIBZCCQEBAQEBAQEBAQEBKi0tJQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" InformativeScreenshot="85429c7cc4b2a4fba3b47704091ef6ce.png" Selector="&lt;html app='firefox.exe' title='Custom Analytics' /&gt;" Title="Custom Analytics" Url="https://sellercentral.amazon.com/custom-analytics/dashboard/detail-page-sales-traffic-template" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>
