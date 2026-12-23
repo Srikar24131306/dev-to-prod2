@@ -1,0 +1,875 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Download_Manager" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="In_country" Type="InArgument(x:String)" />
+    <x:Property Name="In_download_date" Type="InArgument(x:String)" />
+    <x:Property Name="In_report_date" Type="InArgument(x:String)" />
+    <x:Property Name="In_account_name" Type="InArgument(x:String)" />
+    <x:Property Name="Out_report_download_status" Type="OutArgument(x:String)" />
+    <x:Property Name="In_download_time" Type="InArgument(x:String)" />
+    <x:Property Name="In_download_time_lr" Type="InArgument(x:String)" />
+    <x:Property Name="In_download_time_hr" Type="InArgument(x:String)" />
+    <x:Property Name="In_account_url" Type="InArgument(x:String)" />
+    <x:Property Name="Out_step_check_table" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="In_step_check_table" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="Out_temp_url_from_dm" Type="OutArgument(x:String)" />
+    <x:Property Name="In_temp_url" Type="InArgument(x:String)" />
+    <x:Property Name="In_run_count" Type="InArgument(x:Int32)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:Annotation.AnnotationText>UPTF00000088eyI8SGVscExpbms+a19fQmFja2luZ0ZpZWxkIjpudWxsLCI8SW5pdGlhbFRvb2x0aXA+a19fQmFja2luZ0ZpZWxkIjpudWxsLCI8VmVyc2lvbj5rX19CYWNraW5nRmllbGQiOjF9</sap2010:Annotation.AnnotationText>
+  <sap:VirtualizedContainerService.HintSize>1408,10684</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Download_Manager_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="84">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.CSV</x:String>
+      <x:String>UiPath.CSV.Activities</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="130">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Api</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap:VirtualizedContainerService.HintSize="1270.4,10619.2" sap2010:WorkflowViewState.IdRef="Sequence_86">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="step_check_table" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign sap:VirtualizedContainerService.HintSize="1208,121.6" sap2010:WorkflowViewState.IdRef="Assign_28">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[step_check_table]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[In_step_check_table]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Sequence DisplayName="Download_Manager" sap:VirtualizedContainerService.HintSize="1208,10304" sap2010:WorkflowViewState.IdRef="Sequence_87">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="x:String" Name="download_date" />
+        <Variable x:TypeArguments="sd:DataTable" Name="report_database" />
+        <Variable x:TypeArguments="x:String" Name="download_directory" />
+        <Variable x:TypeArguments="sd:DataTable" Name="df" />
+        <Variable x:TypeArguments="x:String" Name="config" />
+        <Variable x:TypeArguments="x:String" Name="report_time_date" />
+        <Variable x:TypeArguments="s:String[]" Name="report_time_date_split" />
+        <Variable x:TypeArguments="x:String" Name="country" />
+        <Variable x:TypeArguments="x:String" Name="report_date" />
+        <Variable x:TypeArguments="x:String" Name="rpa_process_date" />
+        <Variable x:TypeArguments="x:String" Name="business_download_directory" />
+        <Variable x:TypeArguments="x:String" Name="download_manager_status" />
+        <Variable x:TypeArguments="x:String" Name="moved_file_date" />
+        <Variable x:TypeArguments="x:Int32" Default="5" Name="index_download_manager" />
+        <Variable x:TypeArguments="s:String[]" Name="file_to_move" />
+      </Sequence.Variables>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Initialization.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="1145.6,153.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="Initialization.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <OutArgument x:TypeArguments="x:String" x:Key="Out_account_names" />
+          <OutArgument x:TypeArguments="x:String" x:Key="Out_business_report_destination">[business_download_directory]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="Out_bat_file" />
+          <OutArgument x:TypeArguments="x:String" x:Key="Out_account_name_region_log" />
+          <OutArgument x:TypeArguments="x:String" x:Key="Out_download_directory">[download_directory]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="Out_brand_input_date_location" />
+          <OutArgument x:TypeArguments="x:String" x:Key="Out_final_mail_bat_file" />
+          <OutArgument x:TypeArguments="x:String" x:Key="Out_input_file_bat" />
+          <OutArgument x:TypeArguments="x:Boolean" x:Key="Out_initialization_status" />
+          <OutArgument x:TypeArguments="x:String" x:Key="Out_step_check" />
+          <OutArgument x:TypeArguments="x:String" x:Key="Out_detail_log_file" />
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <ui:MultipleAssign DisplayName="Assigning Report Details" sap:VirtualizedContainerService.HintSize="1145.6,220" sap2010:WorkflowViewState.IdRef="MultipleAssign_6">
+        <ui:MultipleAssign.AssignOperations>
+          <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_16">
+              <ui:AssignOperation.To>
+                <OutArgument x:TypeArguments="x:String">[country]</OutArgument>
+              </ui:AssignOperation.To>
+              <ui:AssignOperation.Value>
+                <InArgument x:TypeArguments="x:String">[In_country]</InArgument>
+              </ui:AssignOperation.Value>
+            </ui:AssignOperation>
+            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_17">
+              <ui:AssignOperation.To>
+                <OutArgument x:TypeArguments="x:String">[rpa_process_date]</OutArgument>
+              </ui:AssignOperation.To>
+              <ui:AssignOperation.Value>
+                <InArgument x:TypeArguments="x:String">[In_download_date]</InArgument>
+              </ui:AssignOperation.Value>
+            </ui:AssignOperation>
+            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_18">
+              <ui:AssignOperation.To>
+                <OutArgument x:TypeArguments="x:String">[report_date]</OutArgument>
+              </ui:AssignOperation.To>
+              <ui:AssignOperation.Value>
+                <InArgument x:TypeArguments="x:String">[In_report_date]</InArgument>
+              </ui:AssignOperation.Value>
+            </ui:AssignOperation>
+          </scg:List>
+        </ui:MultipleAssign.AssignOperations>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:MultipleAssign>
+      <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Navigating to Reports Section" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="1145.6,8192.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_3" InteractionMode="Simulate" OpenMode="IfNotOpen" ScopeGuid="b4219503-2b0f-472d-94bc-11da3d2741f8" Version="V2">
+        <uix:NApplicationCard.Body>
+          <ActivityAction x:TypeArguments="x:Object">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1112,7936" sap2010:WorkflowViewState.IdRef="Sequence_2">
+              <Sequence.Variables>
+                <Variable x:TypeArguments="x:String" Name="manage_downloads_button" />
+                <Variable x:TypeArguments="x:Boolean" Name="CSV_Button_exists" />
+              </Sequence.Variables>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Delay Duration="00:00:02" sap:VirtualizedContainerService.HintSize="1049.6,130.4" sap2010:WorkflowViewState.IdRef="Delay_1" />
+              <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="1049.6,880.8" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <TryCatch.Try>
+                  <ui:RetryScope DisplayName="Retry Scope(Refresh Before Opening Download manager)" sap:VirtualizedContainerService.HintSize="457.6,609.6" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="2" RetryInterval="00:00:05">
+                    <ui:RetryScope.ActivityBody>
+                      <ActivityAction>
+                        <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="416,318.4" sap2010:WorkflowViewState.IdRef="Sequence_92">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NGoToUrl DisplayName="Go To URL" sap:VirtualizedContainerService.HintSize="353.6,122.4" sap2010:WorkflowViewState.IdRef="NGoToUrl_3" Url="[Split(In_account_url,&quot;/account-switcher&quot;).First.ToString + &quot;/retail-analytics/dashboard/sales?compare-prior=true&amp;compare-yoy=true&amp;daily-day=&quot;+In_report_date+&quot;&amp;programView=retail&amp;time-period=daily&quot;]" Version="V3" />
+                          <ui:UiElementExists DisplayName="Element Exists 'SPAN'" Exists="[CSV_Button_exists]" sap:VirtualizedContainerService.HintSize="353.6,109.6" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
+                            <ui:UiElementExists.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6443288d-229a-4ebc-9ef9-4d31592995a3" Selector="&lt;html app='firefox.exe' title='Retail Analytics' /&gt;&lt;webctrl aaname='Download' parentid='root' tag='SPAN' /&gt;&lt;nav up='3' /&gt;&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;kat-button-group&amp;gt;kat-button' tag='KAT-BUTTON' idx='1' /&gt;&lt;webctrl shadowhostid='' tag='BUTTON' /&gt;" TimeoutMS="3000" WaitForReady="COMPLETE" />
+                            </ui:UiElementExists.Target>
+                          </ui:UiElementExists>
+                        </Sequence>
+                      </ActivityAction>
+                    </ui:RetryScope.ActivityBody>
+                    <ui:RetryScope.Condition>
+                      <ActivityFunc x:TypeArguments="x:Boolean">
+                        <ui:CheckTrue ErrorMessage="{x:Null}" DisplayName="Check True" Expression="[CSV_Button_exists = True]" sap:VirtualizedContainerService.HintSize="333.6,131.2" sap2010:WorkflowViewState.IdRef="CheckTrue_3" />
+                      </ActivityFunc>
+                    </ui:RetryScope.Condition>
+                  </ui:RetryScope>
+                </TryCatch.Try>
+                <TryCatch.Catches>
+                  <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="460.8,23.2" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ActivityAction x:TypeArguments="s:Exception">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                      </ActivityAction.Argument>
+                    </ActivityAction>
+                  </Catch>
+                </TryCatch.Catches>
+              </TryCatch>
+              <Delay Duration="00:00:02" sap:VirtualizedContainerService.HintSize="1049.6,130.4" sap2010:WorkflowViewState.IdRef="Delay_3" />
+              <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;Attempting to open download manger&quot;}]" DataTable="[step_check_table]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="1049.6,228" sap2010:WorkflowViewState.IdRef="AddDataRow_2">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:AddDataRow>
+              <Assign sap:VirtualizedContainerService.HintSize="1049.6,122.4" sap2010:WorkflowViewState.IdRef="Assign_31">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[manage_downloads_button]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[Chr(34) + "ltr-u991lu" + Chr(34)]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="1049.6,499.2" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                <TryCatch.Try>
+                  <uix:NInjectJsScript ScriptOutput="{x:Null}" DisplayName="Inject Js (Open Download Manager)" sap:VirtualizedContainerService.HintSize="333.6,228" sap2010:WorkflowViewState.IdRef="NInjectJsScript_1" InputParameter="[manage_downloads_button]" ScriptCode="function(element, button_class){&#xA;document.querySelector('[class=' + button_class + ']').click();&#xA;}" Version="V3">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </uix:NInjectJsScript>
+                </TryCatch.Try>
+                <TryCatch.Catches>
+                  <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="403.2,23.2" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ActivityAction x:TypeArguments="s:Exception">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                      </ActivityAction.Argument>
+                      <Sequence sap:VirtualizedContainerService.HintSize="416,340.8" sap2010:WorkflowViewState.IdRef="Sequence_91">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <uix:NInjectJsScript ScriptOutput="{x:Null}" DisplayName="Inject Js (Open Download Manager)" sap:VirtualizedContainerService.HintSize="353.6,252.8" sap2010:WorkflowViewState.IdRef="NInjectJsScript_2" InputParameter="[manage_downloads_button]" ScriptCode="function(element, button_class){&#xA;document.querySelector('[class=' + button_class + ']').click();&#xA;}" Version="V3">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NInjectJsScript>
+                      </Sequence>
+                    </ActivityAction>
+                  </Catch>
+                </TryCatch.Catches>
+              </TryCatch>
+              <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;Opened Download Manager&quot;}]" DataTable="[step_check_table]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="1049.6,228" sap2010:WorkflowViewState.IdRef="AddDataRow_3">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:AddDataRow>
+              <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;Waiting for Processing to disappear&quot;}]" DataTable="[step_check_table]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="1049.6,228" sap2010:WorkflowViewState.IdRef="AddDataRow_5">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:AddDataRow>
+              <Delay Duration="00:00:05" sap:VirtualizedContainerService.HintSize="1049.6,130.4" sap2010:WorkflowViewState.IdRef="Delay_4" />
+              <If Condition="[In_run_count  = 1]" sap:VirtualizedContainerService.HintSize="1049.6,1047.2" sap2010:WorkflowViewState.IdRef="If_24">
+                <If.Then>
+                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="1014.4,434.4" sap2010:WorkflowViewState.IdRef="Sequence_95">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NCheckState DisplayName="Checking 'Processing' state of Requested Report" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="952,348" sap2010:WorkflowViewState.IdRef="NCheckState_2" Mode="WaitDisappear" ScopeIdentifier="b4219503-2b0f-472d-94bc-11da3d2741f8" Timeout="120" Version="V3">
+                      <uix:NCheckState.IfExists>
+                        <Sequence DisplayName="Target disappears" sap:VirtualizedContainerService.HintSize="449.6,106.4" sap2010:WorkflowViewState.IdRef="Sequence_93">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Sequence>
+                      </uix:NCheckState.IfExists>
+                      <uix:NCheckState.IfNotExists>
+                        <Sequence DisplayName="Target does not disappear" sap:VirtualizedContainerService.HintSize="449.6,106.4" sap2010:WorkflowViewState.IdRef="Sequence_94">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Sequence>
+                      </uix:NCheckState.IfNotExists>
+                      <uix:NCheckState.Target>
+                        <uix:TargetAnchorable BrowserURL="https://vendorcentral.amazon.com/retail-analytics/dashboard/sales?submit=true" DesignTimeRectangle="869, 244, 45, 11" DesignTimeScaleFactor="0.6666666865348816" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Processing' parentid='root' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Processing' parentid='root' tag='SPAN' type='' class='' check:innerText='Processing' /&gt;" Guid="70b7d89c-44c2-47de-a977-97b5986b9ec0" InformativeScreenshot="36715463ef30532e7be483910b74c065.png" ScopeSelectorArgument="&lt;html app='firefox.exe' title='Retail Analytics' /&gt;" SearchSteps="Selector" Version="V1" Visibility="Interactive" />
+                      </uix:NCheckState.Target>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </uix:NCheckState>
+                  </Sequence>
+                </If.Then>
+                <If.Else>
+                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="1014.4,434.4" sap2010:WorkflowViewState.IdRef="Sequence_98">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NCheckState DisplayName="Checking 'Processing' state of Requested Report" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="952,348" sap2010:WorkflowViewState.IdRef="NCheckState_3" Mode="WaitDisappear" ScopeIdentifier="b4219503-2b0f-472d-94bc-11da3d2741f8" Timeout="15" Version="V3">
+                      <uix:NCheckState.IfExists>
+                        <Sequence DisplayName="Target disappears" sap:VirtualizedContainerService.HintSize="449.6,106.4" sap2010:WorkflowViewState.IdRef="Sequence_96">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Sequence>
+                      </uix:NCheckState.IfExists>
+                      <uix:NCheckState.IfNotExists>
+                        <Sequence DisplayName="Target does not disappear" sap:VirtualizedContainerService.HintSize="449.6,106.4" sap2010:WorkflowViewState.IdRef="Sequence_97">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Sequence>
+                      </uix:NCheckState.IfNotExists>
+                      <uix:NCheckState.Target>
+                        <uix:TargetAnchorable BrowserURL="https://vendorcentral.amazon.com/retail-analytics/dashboard/sales?submit=true" DesignTimeRectangle="869, 244, 45, 11" DesignTimeScaleFactor="0.6666666865348816" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Processing' parentid='root' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Processing' parentid='root' tag='SPAN' type='' class='' check:innerText='Processing' /&gt;" Guid="70b7d89c-44c2-47de-a977-97b5986b9ec0" InformativeScreenshot="36715463ef30532e7be483910b74c065.png" ScopeSelectorArgument="&lt;html app='firefox.exe' title='Retail Analytics' /&gt;" SearchSteps="Selector" Version="V1" Visibility="Interactive" />
+                      </uix:NCheckState.Target>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </uix:NCheckState>
+                  </Sequence>
+                </If.Else>
+              </If>
+              <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="1049.6,92.8" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                <ui:CommentOut.Body>
+                  <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,160" sap2010:WorkflowViewState.IdRef="Sequence_99">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NCheckState DisplayName="Checking 'Processing' state of Requested Report" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="354,75" sap2010:WorkflowViewState.IdRef="NCheckState_1" Mode="WaitDisappear" ScopeIdentifier="b4219503-2b0f-472d-94bc-11da3d2741f8" Timeout="120" Version="V3">
+                      <uix:NCheckState.IfExists>
+                        <Sequence DisplayName="Target disappears" sap:VirtualizedContainerService.HintSize="450,105" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Sequence>
+                      </uix:NCheckState.IfExists>
+                      <uix:NCheckState.IfNotExists>
+                        <Sequence DisplayName="Target does not disappear" sap:VirtualizedContainerService.HintSize="450,105" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Sequence>
+                      </uix:NCheckState.IfNotExists>
+                      <uix:NCheckState.Target>
+                        <uix:TargetAnchorable BrowserURL="https://vendorcentral.amazon.com/retail-analytics/dashboard/sales?submit=true" DesignTimeRectangle="869, 244, 45, 11" DesignTimeScaleFactor="0.6666666865348816" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Processing' parentid='root' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Processing' parentid='root' tag='SPAN' type='' class='' check:innerText='Processing' /&gt;" Guid="70b7d89c-44c2-47de-a977-97b5986b9ec0" InformativeScreenshot="36715463ef30532e7be483910b74c065.png" ScopeSelectorArgument="&lt;html app='firefox.exe' title='Retail Analytics' /&gt;" SearchSteps="Selector" Version="V1" Visibility="Interactive" />
+                      </uix:NCheckState.Target>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </uix:NCheckState>
+                  </Sequence>
+                </ui:CommentOut.Body>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:CommentOut>
+              <uix:NExtractData AppendResults="False" ContinueOnError="True" DataTable="[report_database]" DisplayName="Extract Download Manager Report Data" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Report Name'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column1' Name='Report Time'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;row exact='1'&gt;&lt;webctrl tag='kat-table-row' /&gt;&lt;webctrl tag='kat-table-cell' idx='2' /&gt;&lt;/row&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='kat-table-row' /&gt;&lt;webctrl tag='kat-table-cell' idx='2' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column1' attr='fulltext'&gt;&lt;webctrl tag='kat-table-row' /&gt;&lt;webctrl tag='kat-table-cell' idx='2' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;/column&gt;&lt;/extract&gt;" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="1049.6,197.6" sap2010:WorkflowViewState.IdRef="NExtractData_1" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="b4219503-2b0f-472d-94bc-11da3d2741f8" Version="V3">
+                <uix:NExtractData.Target>
+                  <uix:TargetAnchorable DesignTimeRectangle="860, 235, 398, 319" DesignTimeScaleFactor="0.6666666865348816" FullSelectorArgument="&lt;webctrl tag='KAT-TABLE-BODY' /&gt;" Guid="bf5b20aa-075b-49c1-8cac-c2cddace39f1" InformativeScreenshot="b6cd140a5d171d98521592822c6277a8.png" ScopeSelectorArgument="&lt;html app='firefox.exe' title='Retail Analytics' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                </uix:NExtractData.Target>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </uix:NExtractData>
+              <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;Extracted the table of reports&quot;}]" DataTable="[step_check_table]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="1049.6,228" sap2010:WorkflowViewState.IdRef="AddDataRow_4">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:AddDataRow>
+              <If Condition="[country=&quot;US&quot;]" DisplayName=" Country Specific - Download Manger Checks" sap:VirtualizedContainerService.HintSize="1049.6,2134.4" sap2010:WorkflowViewState.IdRef="If_18">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <If.Then>
+                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="496,572" sap2010:WorkflowViewState.IdRef="Sequence_62">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;Starting the checks for US report in the download manager&quot;}]" DataTable="[step_check_table]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="433.6,228" sap2010:WorkflowViewState.IdRef="AddDataRow_1">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:AddDataRow>
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="ReportDownloadCheck_US.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="434,153" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_11" UnSafe="False" WorkflowFileName="ReportDownloadCheck_US.xaml">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="sd:DataTable" x:Key="In_report_database">[report_database]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_download_directory">[download_directory]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_business_reports_destination">[business_download_directory]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_account_name">[In_account_name]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_report_date">[report_date]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_download_date">[In_download_date]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_download_time_lr_12hr">[In_download_time_lr]</InArgument>
+                        <OutArgument x:TypeArguments="x:Int32" x:Key="Out_index_download_manager">[index_download_manager]</OutArgument>
+                        <OutArgument x:TypeArguments="x:String" x:Key="Out_download_manager_status">[download_manager_status]</OutArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_download_time_hr_12hr">[In_download_time_hr]</InArgument>
+                        <InArgument x:TypeArguments="sd:DataTable" x:Key="In_step_check_table">[step_check_table]</InArgument>
+                        <OutArgument x:TypeArguments="sd:DataTable" x:Key="Out_step_check_table">[step_check_table]</OutArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                    <Assign DisplayName="Formatting RPA Process Date" sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_25">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[rpa_process_date]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[Datetime.parseexact(In_download_date,"M/d/yyyy",system.globalization.cultureinfo.invariantculture).ToString("yyyyMMdd")]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </Sequence>
+                </If.Then>
+                <If.Else>
+                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="592,1384" sap2010:WorkflowViewState.IdRef="Sequence_65">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If Condition="[country=&quot;CA&quot;]" DisplayName="Non US accounts" sap:VirtualizedContainerService.HintSize="530,1299" sap2010:WorkflowViewState.IdRef="If_19">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <If.Then>
+                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="496,569" sap2010:WorkflowViewState.IdRef="Sequence_63">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;Starting the checks for CA report&quot;}]" DataTable="[step_check_table]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="434,226" sap2010:WorkflowViewState.IdRef="AddDataRow_6">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:AddDataRow>
+                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="ReportDownloadCheck_CA.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="434,153" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="ReportDownloadCheck_CA.xaml">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <InArgument x:TypeArguments="sd:DataTable" x:Key="In_report_database">[report_database]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_download_directory">[download_directory]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_business_reports_destination">[business_download_directory]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_account_name">[In_account_name]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_report_date">[report_date]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_download_date">[In_download_date]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_download_time_lr_12hr">[In_download_time_lr]</InArgument>
+                              <OutArgument x:TypeArguments="x:Int32" x:Key="Out_index_download_manager">[index_download_manager]</OutArgument>
+                              <OutArgument x:TypeArguments="x:String" x:Key="Out_download_manager_status">[download_manager_status]</OutArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_download_time_hr_12hr">[In_download_time_hr]</InArgument>
+                              <InArgument x:TypeArguments="sd:DataTable" x:Key="In_step_check_table">[step_check_table]</InArgument>
+                              <OutArgument x:TypeArguments="sd:DataTable" x:Key="Out_step_check_table">[step_check_table]</OutArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:InvokeWorkflowFile>
+                          <Assign DisplayName="Formatting RPA Process Date" sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_30">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[rpa_process_date]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">[Datetime.parseexact(In_download_date,"M/d/yyyy",system.globalization.cultureinfo.invariantculture).ToString("yyyyMMdd")]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                        </Sequence>
+                      </If.Then>
+                      <If.Else>
+                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="496,569" sap2010:WorkflowViewState.IdRef="Sequence_64">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;Starting the checks for EU report&quot;}]" DataTable="[step_check_table]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="434,226" sap2010:WorkflowViewState.IdRef="AddDataRow_7">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:AddDataRow>
+                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="ReportDownloadCheck_EU.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="434,153" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="ReportDownloadCheck_EU.xaml">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <InArgument x:TypeArguments="sd:DataTable" x:Key="In_report_database">[report_database]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_download_directory">[download_directory]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_business_reports_destination">[business_download_directory]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_account_name">[In_account_name]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_report_date">[report_date]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_download_date">[In_download_date]</InArgument>
+                              <OutArgument x:TypeArguments="x:Int32" x:Key="Out_index_download_manager">[index_download_manager]</OutArgument>
+                              <OutArgument x:TypeArguments="x:String" x:Key="Out_download_manager_status">[download_manager_status]</OutArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_download_time_lr_24hr">[In_download_time_lr]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_download_time_hr_24hr">[In_download_time_hr]</InArgument>
+                              <InArgument x:TypeArguments="sd:DataTable" x:Key="In_step_check_table">[step_check_table]</InArgument>
+                              <OutArgument x:TypeArguments="sd:DataTable" x:Key="Out_step_check_table">[step_check_table]</OutArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:InvokeWorkflowFile>
+                          <Assign DisplayName="Formatting RPA Process Date" sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_27">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[rpa_process_date]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">[Datetime.parseexact(In_download_date,"dd/MM/yyyy",system.globalization.cultureinfo.invariantculture).ToString("yyyyMMdd")]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                        </Sequence>
+                      </If.Else>
+                    </If>
+                  </Sequence>
+                </If.Else>
+              </If>
+              <If Condition="[download_manager_status=&quot;Success&quot;]" DisplayName="Downloading &amp; Moving the successful report" sap:VirtualizedContainerService.HintSize="1050,1337" sap2010:WorkflowViewState.IdRef="If_23">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <If.Then>
+                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="496,969" sap2010:WorkflowViewState.IdRef="Sequence_83">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;Report checks passed&quot;}]" DataTable="[step_check_table]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="434,226" sap2010:WorkflowViewState.IdRef="AddDataRow_8">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:AddDataRow>
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Download'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="434,197" sap2010:WorkflowViewState.IdRef="NClick_10" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="b4219503-2b0f-472d-94bc-11da3d2741f8" Version="V3">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="https://vendorcentral.amazon.com/retail-analytics?ref_=vc_xx_subNav" DesignTimeRectangle="1188, 249, 48, 12" DesignTimeScaleFactor="0.800000011920929" ElementType="Text" FullSelectorArgument="[string.Format(&quot;&lt;webctrl idx='{0}' parentid='root' tag='A' /&gt;&quot;, index_download_manager)]" FuzzySelectorArgument="&lt;webctrl idx='&amp;quot;+index_download_manager.ToString+&amp;quot;' parentid='root' tag='A' /&gt;" Guid="ff51c30f-101f-408a-8572-917136fb7663" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAADQAAAAQCAYAAABZRVzLAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIVSURBVEhL7ZTLK0RxFMct7BTFyEhiIwslZIOdhY38DzbWNlY2isV4v/IeBuPVEOVVE2GKpCFCyGI2lFdjJOM16LjfM/d3jTGjO5kFmk/d5vc75/zO73znnHvD6J8REvTbCQkKFu2b+/LqZ3jnUQRtnV1ReFUnxdYbKLJaT7mGKTq/u5e9wSesskNe/QzvPJ8EJbcMyTuiVuseJbd+7MGF84Fsjlt6fn2TLepAPM45XS7Z8rUQX7nFOTyeOF0vSqxqQUAjdWv3ws7rssV1SmoxUr5xmuIa+rl7OYZJmjyysT+lbYRKzau8Lp5eIt3aNvVuH5JWikUczkXV9CoFexbiKzcoGpvnJ61zjAqlX3Bsv6GYuj7FHpAgdAhFXT88UYSuRymm1LzGT/36DhcPP4pO7zKxH3lgw9mC4Rm2AeTDPUAU4i+3J4gR04L7ypc3eA0CEpTYbGS7t89d6Kz7IsmOfYXFSlk947R/ec3iPuK+F+QvN8B7HN84wN0XgpAPMQLVgnBIKyUDKNxzXErmLMq/iOLz+qf4PEYOa3QOqBHkLzfisvUTbINPCCqZXVHfIfGVi67to9T2UTq4cshe95xjviEgoWlQmXMUr6kz8HrBdsoXoEjwnSCMZ6bUUeArN3LgXcF7BWFCEHywZ3SbuHMROj3bBYogNeDrcnJ7J++Ci7/c+Pr5wvHo/tO8CUjQXyAk6HdD9A4WrBzXVFi1NQAAAABJRU5ErkJggg==" InformativeScreenshot="b85bbaf0b18fbf78a9cbbe150ea14787.png" ScopeSelectorArgument="&lt;html app='firefox.exe' title='Retail Analytics' /&gt;" SearchSteps="FuzzySelector" Version="V1" Visibility="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target DesignTimeRectangle="1177, 189, 77, 49" FullSelectorArgument="&lt;webctrl isleaf='1' tag='KAT-TABLE-CELL' /&gt;" FuzzySelectorArgument="&lt;webctrl isleaf='1' tag='KAT-TABLE-CELL' type='' class='ltr-11riu8a' aaname='Status' check:innerText='Status' /&gt;" Guid="875b04c4-7c6c-4b1a-a975-d713a67cac58" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAFMAAAA1CAYAAAA9H9dHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJ9SURBVHhe7ZZNSFRRFMcHghYu+6C10KqNZFASmAUWFREmhEG5ESJo0QeJGxdR4GZIwZ1FEEYQ9IEgqLWLwpWIFGlOgzGRGW/AcRRCxmHm1Dl5H9PokHX/i5f8f3CY+8477w3n9+6798Xy+bww/KJQKEixWJTYZDIpDP/I5XISE+KNysxms5SJQGWm02nKRKAygyCgTASUCYQygVAmEMoEQplAQplPRl6spsi/QplAKBMIZQKhTCDeMoP5edl15LjEavZb1Jw9b/ncyorcezYgmcVFO67ERuv+B7xlnuvolB0NRyWR+iyzP280PjVt+bH3UyZ3+M2oLCwtWU5/U1/nrM5RXudqlO/Ly5Ka+2bClXQmY+fc/aIGROaWvXVyp/+RNe9wM1WjvadXHo+8lK37DsrOw8es/mq8e9269u5eGyv9g0M2nphOSPzBQ7tOr99zpsXORw3Ia777VLM1rc1e7opbPhTxIWHHbnYpF291SfXJJhuX11WSefrKDak+0SQzX2btXBSBbUDaZEPbJWt+cubTGkn6Om8/1Cjb6hul6kD9X8vUh1bb0mrHdRfafns4UcFb5ruPSVvLlNt371uzpTJHJ95a425mKdfiPWtkujonU8d9T5/bWGW6dVLrXC5qeMtsvt5hzblo7bxped2ddSZqzq2ZOtaZqbu/k1leN/jqdXgv/TLQXxVX+j+6Zm7Kmam4Hbh0A1oPt1v/iUp1miv9EogasDWTUCYUygRCmUAoEwhlAqFMIJQJhDKBUCYQygRCmUAoE0goc/WYeECZQCgTCGUCoUwglAmEMoFQJhDKBEKZQCgTCGUCoUwgoUwdMPyDMxMEZQL5JTOQH2v1AyZJHK/BAAAAAElFTkSuQmCC" SearchSteps="FuzzySelector, Image" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;Downloaded the required report&quot;}]" DataTable="[step_check_table]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="434,226" sap2010:WorkflowViewState.IdRef="AddDataRow_9">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:AddDataRow>
+                    <Assign DisplayName="Updating Report Download Status" sap:VirtualizedContainerService.HintSize="434,122" sap2010:WorkflowViewState.IdRef="Assign_19">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[Out_report_download_status]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[download_manager_status]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Delay Duration="00:00:02" sap:VirtualizedContainerService.HintSize="434,113" sap2010:WorkflowViewState.IdRef="Delay_2" />
+                  </Sequence>
+                </If.Then>
+                <If.Else>
+                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="496,190" sap2010:WorkflowViewState.IdRef="Sequence_84">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Assign DisplayName="Updating Report Download Status" sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_20">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[Out_report_download_status]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[download_manager_status]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </Sequence>
+                </If.Else>
+              </If>
+              <uix:NGoToUrl DisplayName="Go To URL" sap:VirtualizedContainerService.HintSize="1050,122" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" Url="https://vendorcentral.amazon.com/account-switcher/regional/vendorGroup" Version="V3" />
+              <uix:NGetUrl CurrentUrl="[Out_temp_url_from_dm]" DisplayName="Get URL" sap:VirtualizedContainerService.HintSize="1050,112" sap2010:WorkflowViewState.IdRef="NGetUrl_1" Version="V3" />
+            </Sequence>
+          </ActivityAction>
+        </uix:NApplicationCard.Body>
+        <uix:NApplicationCard.TargetApp>
+          <uix:TargetApp Area="-11, -11, 1942, 1042" BrowserType="Firefox" IconBase64="AAABAAEAEBAAAAAAAABoBQAAFgAAACgAAAAQAAAAIAAAAAEACAAAAAAAAAEAAAAAAAAAAAAAAAEAAAAAAAACCRAAAAAAAFhYWAADDxgACCdAAPn5+QALNlgAEl2YABZ1wABlZWUADEFrAA1BawAPUIMAMi4rADg4OAD39/cAGhoaAAsLCwAJBwYA9fX1AAgpRADX19cA8/PzAAciNwAlJSUAAAACAH19fQATYZ8AxsbGAAcHBwBQUFAAE2OiAPHx8QAjIyMACzpgAP7+/gAEFSMAAwMDAFtbWwCVlZUAhoaGABFWjgABAQEAsbGxAHV1dQAODg4Avr6+AK+vrwABBQcAABwyADk5OQCRkZEA6enpANra2gADEBoACChCAFVVVQCPj48ACCpFAHFxcQDJyckAJSQjABJgnQBTU1MA1tbWABcXFwDHx8cAGIDQALi4uAAORnMAqampAPLy8gALOV4AbW1tABNgngAGBgYABBQhABh+zgD///8AQEBAANLS0gAMPWQAAAMHAFxcXAClpaUAGYLUACAgIAARV48AaWlpAAICAgAbjecAsrKyADw8PAAEFiUA3d3dAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBMAAAMAEBAQEBAQEBAQE3H1VaWkMbBAEBAQEBATY+TQdROhRIKQgMBiQBAUxXIlIBAQEBAQEZC0oKAQFdAwESCSgsVgE/PTFFFwEBAQFLL05OTjQ5Tl4NAQEBAQEBMk5OUFg8Tk5OOAEBAQEBAR5OTjsBIRNOPFkBAQEBAQEYBU5UAQFATi8BAQEBAQEBARpOThwzNE4rAQEBAQEBAQEBXCdQFk5OKwEBAQEBAQFZTwIQAREVTlsBAQEBAQEBHTVOREEOR05GAQEBAQEBAQFJTk4PI05OUwEBAQEBAQEBASYuIBZCCQEBAQEBAQEBAQEBKi0tJQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" InformativeScreenshot="ddd43917fe7fc6d6c55f565e3b4674fd.png" Selector="&lt;html app='firefox.exe' title='Retail Analytics' /&gt;" Url="[In_temp_url]" />
+        </uix:NApplicationCard.TargetApp>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </uix:NApplicationCard>
+      <Sequence DisplayName="Sequence to Move Files" sap:VirtualizedContainerService.HintSize="1146,1609" sap2010:WorkflowViewState.IdRef="Sequence_90">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;Attempting to move the downloaded report&quot;}]" DataTable="[step_check_table]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="530,226" sap2010:WorkflowViewState.IdRef="AddDataRow_10">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </ui:AddDataRow>
+        <Assign DisplayName="Read Downloaded File Names" sap:VirtualizedContainerService.HintSize="530,122" sap2010:WorkflowViewState.IdRef="Assign_21">
+          <Assign.To>
+            <OutArgument x:TypeArguments="s:String[]">[file_to_move]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="s:String[]">[Directory.GetFiles(download_directory,"*.csv")]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <ui:ForEach x:TypeArguments="x:Object" CurrentIndex="{x:Null}" DisplayName="Move &amp; Rename Each Downloaded File" sap:VirtualizedContainerService.HintSize="530,1150" sap2010:WorkflowViewState.IdRef="ForEach`1_5" Values="[file_to_move]">
+          <ui:ForEach.Body>
+            <ActivityAction x:TypeArguments="x:Object">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="x:Object" Name="item" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="496,963" sap2010:WorkflowViewState.IdRef="Sequence_89">
+                <Sequence.Variables>
+                  <Variable x:TypeArguments="x:String" Name="final_file_name" />
+                </Sequence.Variables>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;Moving the downloded report&quot;}]" DataTable="[step_check_table]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="434,226" sap2010:WorkflowViewState.IdRef="AddDataRow_12">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:AddDataRow>
+                <Assign DisplayName="Formatting Report Data Date" sap:VirtualizedContainerService.HintSize="434,122" sap2010:WorkflowViewState.IdRef="Assign_22">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[moved_file_date]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[Datetime.parseexact(In_report_date,"yyyy-MM-dd",system.globalization.cultureinfo.invariantculture).ToString("yyyyMMdd")]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Final File Name" sap:VirtualizedContainerService.HintSize="434,122" sap2010:WorkflowViewState.IdRef="Assign_24">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[final_file_name]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[business_download_directory+moved_file_date.ToString+"_"+System.Text.RegularExpressions.Regex.Replace(In_account_name,"[\/\\*:\?\"+Chr(34)+"&gt;&lt;|]","")+"_"+rpa_process_date+".csv"]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[business_download_directory+moved_file_date.ToString+&quot;_&quot;+System.Text.RegularExpressions.Regex.Replace(In_account_name,&quot;[\/\\*:\?\&quot;+Chr(34)+&quot;&gt;&lt;|]&quot;,&quot;&quot;)+&quot;_&quot;+rpa_process_date+&quot;.csv&quot;]" DisplayName="Move File" sap:VirtualizedContainerService.HintSize="434,199" sap2010:WorkflowViewState.IdRef="MoveFile_5" Overwrite="True" Path="[item.ToString]" />
+                <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;Moved the report successfully&quot;}]" DataTable="[step_check_table]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="434,209" sap2010:WorkflowViewState.IdRef="AddDataRow_11">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:AddDataRow>
+              </Sequence>
+            </ActivityAction>
+          </ui:ForEach.Body>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </ui:ForEach>
+      </Sequence>
+    </Sequence>
+    <Assign sap:VirtualizedContainerService.HintSize="1208,105" sap2010:WorkflowViewState.IdRef="Assign_29">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[Out_step_check_table]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[step_check_table]</InArgument>
+      </Assign.Value>
+    </Assign>
+  </Sequence>
+</Activity>

@@ -1,0 +1,359 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Rerun_test" this:Rerun_test.In_temp_url="https://vendorcentral.amazon.com/account-switcher/regional/vendorGroup" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="In_temp_url" Type="InArgument(x:String)" />
+    <x:Property Name="download_directory" Type="InArgument(x:String)" />
+    <x:Property Name="current_accounts" Type="InArgument(x:String)" />
+    <x:Property Name="In_sources_location" Type="InArgument(x:String)" />
+    <x:Property Name="detail_log_file_MonAcc" Type="InArgument(x:String)" />
+    <x:Property Name="detail_log_file_NonMonAcc" Type="InArgument(x:String)" />
+    <x:Property Name="Monitored_Accounts" Type="InArgument(x:Boolean)" />
+    <x:Property Name="account_name_region_log_MonAcc" Type="InArgument(x:String)" />
+    <x:Property Name="account_name_region_log_NonMonAcc" Type="InArgument(x:String)" />
+    <x:Property Name="brand_input_date_location_MonAcc" Type="InArgument(x:String)" />
+    <x:Property Name="brand_input_date_location_NonMonAcc" Type="InArgument(x:String)" />
+    <x:Property Name="step_check_MonAcc" Type="InArgument(x:String)" />
+    <x:Property Name="step_check_NonMonAcc" Type="InArgument(x:String)" />
+    <x:Property Name="In_monitored_accounts_location" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1794,4075</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Rerun_test_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.CSV</x:String>
+      <x:String>UiPath.CSV.Activities</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Rerun" sap:VirtualizedContainerService.HintSize="637,4010" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="detail_log_file_run1" />
+      <Variable x:TypeArguments="sd:DataTable" Name="data_log_run1" />
+      <Variable x:TypeArguments="sd:DataTable" Name="filtered_detail" />
+      <Variable x:TypeArguments="sd:DataTable" Name="filtered_data_log" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="575,181" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Starting Rerun Process&quot;]" />
+    <If Condition="[Monitored_Accounts = True]" sap:VirtualizedContainerService.HintSize="575,1090" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="496,456" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:ReadCsvFile DataTable="[detail_log_file_run1]" Delimitator="Comma" DisplayName="Read the I/p CSV File" FilePath="[detail_log_file_MonAcc]" sap:VirtualizedContainerService.HintSize="434,194" sap2010:WorkflowViewState.IdRef="ReadCsvFile_1" />
+          <ui:ReadCsvFile DataTable="[data_log_run1]" Delimitator="Comma" DisplayName="Read CSV" FilePath="[account_name_region_log_MonAcc.Split(&quot;.csv&quot;)(0) + &quot;_run1.csv&quot;]" sap:VirtualizedContainerService.HintSize="434,177" sap2010:WorkflowViewState.IdRef="ReadCsvFile_2" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="496,456" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:ReadCsvFile DataTable="[detail_log_file_run1]" Delimitator="Comma" DisplayName="Read the I/p CSV File" FilePath="[detail_log_file_NonMonAcc]" sap:VirtualizedContainerService.HintSize="434,194" sap2010:WorkflowViewState.IdRef="ReadCsvFile_3" />
+          <ui:ReadCsvFile DataTable="[data_log_run1]" Delimitator="Comma" DisplayName="Read CSV" FilePath="[account_name_region_log_NonMonAcc.Split(&quot;.csv&quot;)(0) + &quot;_run1.csv&quot;]" sap:VirtualizedContainerService.HintSize="434,177" sap2010:WorkflowViewState.IdRef="ReadCsvFile_4" />
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:FilterDataTable DataTable="[data_log_run1]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="575,201" sap2010:WorkflowViewState.IdRef="FilterDataTable_5" OutputDataTable="[data_log_run1]" SelectColumnsMode="Remove">
+      <ui:FilterDataTable.Filters>
+        <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+          <ui:FilterOperationArgument BooleanOperator="And" Operator="NOTEQ">
+            <ui:FilterOperationArgument.Column>
+              <InArgument x:TypeArguments="x:String">["Status"]</InArgument>
+            </ui:FilterOperationArgument.Column>
+            <ui:FilterOperationArgument.Operand>
+              <InArgument x:TypeArguments="x:String">["Manufacturing Distributor view Unavailable"]</InArgument>
+            </ui:FilterOperationArgument.Operand>
+          </ui:FilterOperationArgument>
+        </scg:List>
+      </ui:FilterDataTable.Filters>
+      <ui:FilterDataTable.SelectColumns>
+        <scg:List x:TypeArguments="InArgument" Capacity="4">
+          <x:Null />
+        </scg:List>
+      </ui:FilterDataTable.SelectColumns>
+    </ui:FilterDataTable>
+    <ui:FilterDataTable DataTable="[detail_log_file_run1]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="575,201" sap2010:WorkflowViewState.IdRef="FilterDataTable_1" OutputDataTable="[filtered_detail]" SelectColumnsMode="Keep">
+      <ui:FilterDataTable.Filters>
+        <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+          <ui:FilterOperationArgument BooleanOperator="And" Operator="NOTEQ">
+            <ui:FilterOperationArgument.Column>
+              <InArgument x:TypeArguments="x:String">["Status"]</InArgument>
+            </ui:FilterOperationArgument.Column>
+            <ui:FilterOperationArgument.Operand>
+              <InArgument x:TypeArguments="x:String">["Success"]</InArgument>
+            </ui:FilterOperationArgument.Operand>
+          </ui:FilterOperationArgument>
+          <ui:FilterOperationArgument BooleanOperator="And" Operator="NOTEQ">
+            <ui:FilterOperationArgument.Column>
+              <InArgument x:TypeArguments="x:String">["Missing_ASIN"]</InArgument>
+            </ui:FilterOperationArgument.Column>
+            <ui:FilterOperationArgument.Operand>
+              <InArgument x:TypeArguments="x:String">["Failed"]</InArgument>
+            </ui:FilterOperationArgument.Operand>
+          </ui:FilterOperationArgument>
+        </scg:List>
+      </ui:FilterDataTable.Filters>
+      <ui:FilterDataTable.SelectColumns>
+        <scg:List x:TypeArguments="InArgument" Capacity="8">
+          <InArgument x:TypeArguments="x:String">["Brand_Name"]</InArgument>
+          <InArgument x:TypeArguments="x:String">["Status"]</InArgument>
+          <InArgument x:TypeArguments="x:String">["Selected_Data_Date"]</InArgument>
+          <InArgument x:TypeArguments="x:String">["RPA_Process_Date"]</InArgument>
+          <InArgument x:TypeArguments="x:String">["Source"]</InArgument>
+          <InArgument x:TypeArguments="x:String">["VM_Name"]</InArgument>
+        </scg:List>
+      </ui:FilterDataTable.SelectColumns>
+    </ui:FilterDataTable>
+    <ui:JoinDataTables DataTable1="[data_log_run1]" DataTable2="[filtered_detail]" DisplayName="Join Data Tables" sap:VirtualizedContainerService.HintSize="575,100" sap2010:WorkflowViewState.IdRef="JoinDataTables_1" JoinType="Inner" OutputDataTable="[filtered_data_log]">
+      <ui:JoinDataTables.Arguments>
+        <scg:List x:TypeArguments="ui:JoinOperationArgument" Capacity="4">
+          <ui:JoinOperationArgument Operand="{x:Null}" BooleanOperator="And" Operator="EQ">
+            <ui:JoinOperationArgument.Column1>
+              <InArgument x:TypeArguments="x:String">["Brand_Name"]</InArgument>
+            </ui:JoinOperationArgument.Column1>
+            <ui:JoinOperationArgument.Column2>
+              <InArgument x:TypeArguments="x:String">["Brand_Name"]</InArgument>
+            </ui:JoinOperationArgument.Column2>
+          </ui:JoinOperationArgument>
+          <ui:JoinOperationArgument Operand="{x:Null}" BooleanOperator="And" Operator="EQ">
+            <ui:JoinOperationArgument.Column1>
+              <InArgument x:TypeArguments="x:String">["Selected_Data_Date"]</InArgument>
+            </ui:JoinOperationArgument.Column1>
+            <ui:JoinOperationArgument.Column2>
+              <InArgument x:TypeArguments="x:String">["Selected_Data_Date"]</InArgument>
+            </ui:JoinOperationArgument.Column2>
+          </ui:JoinOperationArgument>
+          <ui:JoinOperationArgument Operand="{x:Null}" BooleanOperator="And" Operator="EQ">
+            <ui:JoinOperationArgument.Column1>
+              <InArgument x:TypeArguments="x:String">["RPA_Process_Date"]</InArgument>
+            </ui:JoinOperationArgument.Column1>
+            <ui:JoinOperationArgument.Column2>
+              <InArgument x:TypeArguments="x:String">["RPA_Process_Date"]</InArgument>
+            </ui:JoinOperationArgument.Column2>
+          </ui:JoinOperationArgument>
+          <ui:JoinOperationArgument Operand="{x:Null}" BooleanOperator="And" Operator="EQ">
+            <ui:JoinOperationArgument.Column1>
+              <InArgument x:TypeArguments="x:String">["Source"]</InArgument>
+            </ui:JoinOperationArgument.Column1>
+            <ui:JoinOperationArgument.Column2>
+              <InArgument x:TypeArguments="x:String">["Source"]</InArgument>
+            </ui:JoinOperationArgument.Column2>
+          </ui:JoinOperationArgument>
+        </scg:List>
+      </ui:JoinDataTables.Arguments>
+    </ui:JoinDataTables>
+    <ui:FilterDataTable DataTable="[filtered_data_log]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="575,201" sap2010:WorkflowViewState.IdRef="FilterDataTable_4" OutputDataTable="[filtered_data_log]" SelectColumnsMode="Keep">
+      <ui:FilterDataTable.Filters>
+        <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+          <ui:FilterOperationArgument Column="{x:Null}" Operand="{x:Null}" BooleanOperator="And" Operator="LT" />
+        </scg:List>
+      </ui:FilterDataTable.Filters>
+      <ui:FilterDataTable.SelectColumns>
+        <scg:List x:TypeArguments="InArgument" Capacity="8">
+          <InArgument x:TypeArguments="x:String">["Brand_Name"]</InArgument>
+          <InArgument x:TypeArguments="x:String">["Status"]</InArgument>
+          <InArgument x:TypeArguments="x:String">["Selected_Data_Date"]</InArgument>
+          <InArgument x:TypeArguments="x:String">["RPA_Process_Date"]</InArgument>
+          <InArgument x:TypeArguments="x:String">["Source"]</InArgument>
+          <InArgument x:TypeArguments="x:String">["VM_Name"]</InArgument>
+        </scg:List>
+      </ui:FilterDataTable.SelectColumns>
+    </ui:FilterDataTable>
+    <If Condition="[Monitored_Accounts = True]" sap:VirtualizedContainerService.HintSize="575,1812" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="541,817" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:WriteCsvFile AddHeaders="True" DataTable="[filtered_data_log]" Delimitator="Comma" DisplayName="Write CSV" FilePath="[account_name_region_log_MonAcc.Split(&quot;.csv&quot;)(0) + &quot;_run2.csv&quot;]" sap:VirtualizedContainerService.HintSize="479,194" sap2010:WorkflowViewState.IdRef="WriteCsvFile_3" ShouldQuote="True" />
+          <ui:InvokeCode ContinueOnError="{x:Null}" Code="DT.AsEnumerable().ToList().ForEach(Sub(row) row(&quot;Status&quot;) =&quot;&quot;)" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="479,205" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
+            <ui:InvokeCode.Arguments>
+              <InArgument x:TypeArguments="sd:DataTable" x:Key="DT">[filtered_data_log]</InArgument>
+            </ui:InvokeCode.Arguments>
+          </ui:InvokeCode>
+          <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="479,156" sap2010:WorkflowViewState.IdRef="MultipleAssign_2">
+            <ui:MultipleAssign.AssignOperations>
+              <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="x:String">[brand_input_date_location_MonAcc]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="x:String">[brand_input_date_location_MonAcc.Split(".csv")(0) + "_rerun.csv"]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
+              </scg:List>
+            </ui:MultipleAssign.AssignOperations>
+          </ui:MultipleAssign>
+          <ui:WriteCsvFile AddHeaders="True" DataTable="[filtered_data_log]" Delimitator="Comma" DisplayName="Write CSV" FilePath="[brand_input_date_location_MonAcc]" sap:VirtualizedContainerService.HintSize="479,177" sap2010:WorkflowViewState.IdRef="WriteCsvFile_5" ShouldQuote="True" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="541,817" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:WriteCsvFile AddHeaders="True" DataTable="[filtered_data_log]" Delimitator="Comma" DisplayName="Write CSV" FilePath="[account_name_region_log_NonMonAcc.Split(&quot;.csv&quot;)(0) + &quot;_run2.csv&quot;]" sap:VirtualizedContainerService.HintSize="479,194" sap2010:WorkflowViewState.IdRef="WriteCsvFile_4" ShouldQuote="True" />
+          <ui:InvokeCode ContinueOnError="{x:Null}" Code="DT.AsEnumerable().ToList().ForEach(Sub(row) row(&quot;Status&quot;) =&quot;&quot;)" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="479,205" sap2010:WorkflowViewState.IdRef="InvokeCode_4">
+            <ui:InvokeCode.Arguments>
+              <InArgument x:TypeArguments="sd:DataTable" x:Key="DT">[filtered_data_log]</InArgument>
+            </ui:InvokeCode.Arguments>
+          </ui:InvokeCode>
+          <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="479,156" sap2010:WorkflowViewState.IdRef="MultipleAssign_3">
+            <ui:MultipleAssign.AssignOperations>
+              <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="x:String">[brand_input_date_location_NonMonAcc]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="x:String">[brand_input_date_location_NonMonAcc.Split(".csv")(0) + "_rerun.csv"]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
+              </scg:List>
+            </ui:MultipleAssign.AssignOperations>
+          </ui:MultipleAssign>
+          <ui:WriteCsvFile AddHeaders="True" DataTable="[filtered_data_log]" Delimitator="Comma" DisplayName="Write CSV" FilePath="[brand_input_date_location_NonMonAcc]" sap:VirtualizedContainerService.HintSize="479,177" sap2010:WorkflowViewState.IdRef="WriteCsvFile_1" ShouldQuote="True" />
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Report_Download.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="575,136" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Report_Download.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="In_download_directory">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="download_directory" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_current_accounts">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="current_accounts" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_temp_url">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_temp_url" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="In_run_count">
+          <Literal x:TypeArguments="x:Int32" Value="2" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_sources_location">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_sources_location" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="Monitored_Accounts">
+          <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="Monitored_Accounts" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_input_file_location_MonAcc">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="brand_input_date_location_MonAcc" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_input_file_location_NonMonAcc">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="brand_input_date_location_NonMonAcc" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_monitored_accounts_location">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_monitored_accounts_location" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_account_region_log_MonAcc">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="account_name_region_log_MonAcc" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_account_region_log_NonMonAcc">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="account_name_region_log_NonMonAcc" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_step_check_MonAcc">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="step_check_MonAcc" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_step_check_NonMonAcc">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="step_check_NonMonAcc" />
+        </InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+  </Sequence>
+</Activity>
