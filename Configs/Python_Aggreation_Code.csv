@@ -1,0 +1,24 @@
+File_Name,Path
+Log File,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Logs\Python Aggregation Script Logs\
+File List,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Outputs\Business Reports\*.csv
+Mapping File,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Inputs\RPA_VC_column_mapping.xlsx
+AVC Aggregated Report,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Outputs\Aggregate Business Reports\*.csv
+Archive directory,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Archives\
+Account Names,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Outputs\VC Brand Names\
+RPA Process Logs,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Logs\VC Brands RPA Process Status Logs\
+Brand input date folder,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Inputs\VC Brands Input Date\
+Download Log File,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Logs\VC Data Download Logs\
+Detail Log File,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Logs\VC Data Aggregation Consolidation Logs\
+Final Mail Bat file,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Python Aggregation Scripts\VC_Final_Status_Mail_Batch_File.bat
+Currency Mapping File,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Inputs\RPA_VC_currency_mapping.csv
+Beta Column Manipulation File,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Inputs\VC_Beta_Sales_Report_analysis.xlsx
+AVSC Encryption File,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Python Aggregation Scripts\AVSC_URL_encrypted.txt
+Encryption Key,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Python Aggregation Scripts\Encryption_key.txt
+Brand Names Download Directory,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Outputs\VC HTML\
+ASIN Duplicacy Accounts,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Inputs\ASIN_Duplicacy_Accounts.xlsx
+ASIN Duplicacy Directory,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Outputs\Duplicacy Accounts\
+Monitored ASINs,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Outputs\Monitored ASINs\
+ASIN Filtering Account List,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Inputs\VC_monitored_ASIN_filtering_account_list.csv
+Process Completion Check Bat file,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Python Aggregation Scripts\VC_Process_Completion_Check_Batch_File.bat
+Region Dictionary,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Inputs\VC_Region_Dictionary.csv
+Offboard Account List,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Inputs\Exclude_Offboard_account_list.csv

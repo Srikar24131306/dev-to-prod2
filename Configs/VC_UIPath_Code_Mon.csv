@@ -1,0 +1,19 @@
+File_Name,Path
+Credentials,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Inputs\vorys_VSC_credentials.txt
+Account Names,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Outputs\VC Brand Names\Brand Names.csv
+Business Reports save destination,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Outputs\Business Reports\
+Bat file,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Python Aggregation Scripts - Monitored Split\VendorCentral_RPA.bat
+Download Success Log File,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Logs\VC Data Download Logs\
+Download Directory,\Desktop\Amazon SC VC Business Reports\Business Reports Download Directory
+Brand_Input_Date_MonAcc,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Inputs\VC Brands Input Date\VC_Brands_Input_Date_MonAcc.csv
+Input Date Bat file,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Python Aggregation Scripts - Monitored Split\VC_Input_Date_Calculation_Batch_File.bat
+Final Mail Bat file,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Python Aggregation Scripts - Monitored Split\VC_Final_Status_Mail_Batch_File.bat
+Brand Names Download Directory,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Outputs\VC HTML\
+HTML Account Scrape Bat file,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Python Aggregation Scripts - Monitored Split\VendorCentral_RPA - AccNames.bat
+Step check file Monitored Accounts,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Logs\Step_check_MonAcc.csv
+Detail Log Folder,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Logs\VC Data Aggregation Consolidation Logs\
+Source List,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Inputs\VC_All_Sources.csv
+Process Completion Check Bat file,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Python Aggregation Scripts - Monitored Split\VC_Process_Completion_Check_Batch_File.bat
+Brand_Input_Date_NonMonAcc,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Inputs\VC Brands Input Date\VC_Brands_Input_Date_NonMonAcc.csv
+Monitored_Account_list,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Inputs\Monitored_Account_list.csv
+Step check file Non Monitored Accounts,\Desktop\Amazon SC VC Business Reports\Vendor Central RPA\Data\Logs\Step_check_NonMonAcc.csv
